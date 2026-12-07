@@ -1,0 +1,335 @@
+﻿@page
+@model PlatoAIAssistantAspNetWeb.Pages.IndexModel
+@Html.AntiForgeryToken()
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Plato AI Assistant Web Application Demonstration</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                font-family: Arial, sans-serif;
+            }
+
+            .page {
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                flex: 0 0 auto;
+                padding: 15px 20px;
+                border-bottom: 1px solid #ccc;
+            }
+
+                .header h2 {
+                    margin: 0 0 10px 0;
+                }
+
+            .options {
+                display: flex;
+                gap: 25px;
+            }
+
+            .assistant-container {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            .plato-frame {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+            .footer {
+                flex: 0 0 auto;
+                padding: 10px 20px;
+                border-top: 1px solid #ccc;
+            }
+
+            /* ==========================
+                               MOBILE
+                               ========================== */
+
+            @@media (max-width: 768px) {
+                /*                 .header {
+                                display: none !important;
+                            } */
+
+                .footer {
+                    display: none !important;
+                }
+
+
+                .page {
+                    height: 100dvh;
+                }
+
+                .assistant-container {
+                    flex: 1 1 auto;
+                    min-height: 0;
+                    width: 100%;
+                }
+
+                .plato-frame {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+    </style>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+
+    @Html.AntiForgeryToken()
+
+    <div class="page">
+
+        <header class="header">
+
+            <h2>Plato AI Assistant Web Application Demonstration</h2>
+
+            <table>
+                <tr>
+
+                    <td>
+                        <button type="button"
+                                id="toggleLibrary">
+                            Toggle Library
+                        </button>
+                    </td>
+
+
+                    <td>
+                        <button type="button"
+                                id="toggleFiles">
+                            Toggle Files
+                        </button>
+                    </td>
+
+                    <td>
+                        <button type="button"
+                                id="getDataSetButton">
+                            Get Dataset
+                        </button>
+                    </td>
+
+                    <td style="padding-left:30px;vertical-align:bottom">
+                        <div>
+                            <label for="remotePrompt">Remote Prompt:</label>
+                            <input type="text" style="width: 400px;" id="remotePrompt" name="remotePrompt" value="" />
+                        </div>
+                    </td>
+
+
+            
+                    <td style="vertical-align: bottom;">
+                        <button type="button"
+                                id="executeRemotePrompt"
+                                onclick="executeRemotePrompt()">
+                            Execute Remote Prompt
+                        </button>
+
+                    </td>
+                    <td style="padding-left:30px;vertical-align:bottom">
+                        <div>
+                            <label id="fileUploadStatus">Upload Status:</label>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <script src="@Url.Content("~/plato/signalr.min.js")"></script>
+
+            <script>
+                const statusConnection =
+                new signalR.HubConnectionBuilder()
+                .withUrl("@Url.Content("~/plato/clienthub")")
+                .withAutomaticReconnect()
+                .build();
+
+                statusConnection.on(
+                "FileUploadStatus",
+                (fn, msg) => {
+
+                const label =
+                document.getElementById("fileUploadStatus");
+
+                label.textContent =
+                fn
+                ? `${fn}: ${msg}`
+                : msg;
+                });
+
+                statusConnection.start()
+                .catch(err => console.error(err));
+            </script>
+
+        </header>
+
+        <main class="assistant-container">
+
+            <iframe class="plato-frame"
+                    src="@Url.Content("~/plato/index.html")"
+                    title="Plato AI Assistant">
+            </iframe>
+
+        </main>
+
+        <footer class="footer">
+            Sample Application Footer
+        </footer>
+
+        <script>
+            document
+            .getElementById("toggleLibrary")
+            .addEventListener("click", async function () {
+
+            const response = await fetch(
+            '@Url.Page("/Index", "ToggleLibrary")',
+            {
+            method: "POST",
+            headers: {
+            "RequestVerificationToken":
+            document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+            )?.value ?? ""
+            }
+            }
+            );
+
+            if (!response.ok) {
+            const text = await response.text();
+
+            console.error(
+            "Toggle Library failed:",
+            response.status,
+            text
+            );
+            }
+            });
+
+            document.getElementById("toggleFiles")
+            .addEventListener("click", async function() {
+
+            const token = document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+            )?.value;
+
+            if (!token) {
+            console.error("Antiforgery token missing");
+            return;
+            }
+
+            const response = await fetch(
+            '@Url.Page("/Index", "ToggleFiles")',
+            {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+            "RequestVerificationToken": token
+            }
+            }
+            );
+
+            if (!response.ok)
+            console.error(await response.text());
+            });
+
+            const button = document.getElementById("getDataSetButton");
+
+            if (button) {
+            button.addEventListener("click", async function(event) {
+
+            event.preventDefault();
+
+            const token = document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+            )?.value;
+
+            const url = '@Url.Page("/Index", "GetDataSet")';
+
+            try {
+            const response = await fetch(url, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+            "RequestVerificationToken": token ?? ""
+            }
+            });
+
+            if (!response.ok) {
+            console.error(await response.text());
+            }
+            }
+            catch (error) {
+            console.error("GetDataSet fetch error:", error);
+            }
+            });
+            }
+
+    
+            async function executeRemotePrompt() {
+            const prompt =
+            document.getElementById("remotePrompt").value;
+
+            const token =
+            document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+            )?.value ?? "";
+
+            const url = new URL(window.location.href);
+
+            url.search = "";
+            url.hash = "";
+
+            url.searchParams.set("handler", "ExecuteRemotePrompt");
+            url.searchParams.set("prompt", prompt);
+
+            try {
+            const response = await fetch(url.href, {
+            method: "POST",
+            redirect: "manual",
+            cache: "no-store",
+            credentials: "same-origin",
+            headers: {
+            "RequestVerificationToken": token
+            }
+            });
+
+            }
+            catch (error) {
+            console.error("FETCH ERROR:", error);
+            }
+            }
+
+        </script>
+
+    </div>
+
+</body>
+</html>

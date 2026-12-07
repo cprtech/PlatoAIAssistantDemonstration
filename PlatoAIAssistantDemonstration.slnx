@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PlatoAIAssistantAspNetWeb/PlatoAIAssistantAspNetWeb.csproj" />
+  <Project Path="PlatoAssistantWinForms/PlatoAssistantWinForms.csproj" />
+</Solution>
