@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
-    <PackageReference Include="Plato.AIAssistant.Core" Version="1.9.6" />
+    <PackageReference Include="Plato.AIAssistant.Core" Version="1.9.7" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
   </ItemGroup>
 
