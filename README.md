@@ -12,7 +12,7 @@
 ![Source Code](https://img.shields.io/badge/Source%20Code-Proprietary-blue)
 ![Redistribution](https://img.shields.io/badge/Redistribution-Restricted-orange)
 
-**Plato AI Assistant** is a .NET 10 component that allows developers to embed a modern AI assistant into WinForms applications with only a few lines of code.
+**Plato AI Assistant** is a .NET 10 component that allows developers to embed a modern AI assistant into WinForms applications and AspNet core applications with only a few lines of code.
 
 The component provides a ChatGPT-style user experience with streaming responses, multiple conversation tabs, file attachments, vector datasets, artifacts, web search, and extensive customization.
 
