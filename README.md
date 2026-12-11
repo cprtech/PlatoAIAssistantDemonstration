@@ -18,7 +18,7 @@ The component provides a ChatGPT-style user experience with streaming responses,
 
 It is compatible with OpenAI and Microsoft Azure OpenAI GPT-5.X LLMs. More LLMs will be supported directly. Grok is experimental but lsrgely supported. 
 
-Models Compatibility: GPT5.X
+Models Compatibility: GPT5.X, Experimental Grok
 
 ![Plato AI Assistant Main Window](https://i.imgur.com/SF0JTUc.png)
 
@@ -26,28 +26,28 @@ Models Compatibility: GPT5.X
 
 # Features
 
-•	Renders streaming Html responses with appealing fonts, glyphs and graphics
-•	Persists conversations and generated file attachments indefinitely until user removes or prunes conversations
-•	Collapsible prompt history command bar
-•	Collapsible conversation command bar
-•	Search across conversations for search terms, loading if necessary the conversations containing them 
-•	Search bars for prompt history and conversations
-•	Create and manage Vector Stores, along with adding files to a Vector Store
-•	Submit prompts referencing a Vector Store for file analysis
-•	Upload files (ephemerally) for analysis
-•	Use the remote prompt api for sending prompts to the control and receiving answers on a handler.
-•	User defined pruning of conversation turns
-•	Choose from 3 themes, Dark, Light and Color
-•	Adjust font sizes within conversation windows
-•	Include on demand File and Web OpenAI tools for real time web searching and Vector Store file processing respectively
-•	Set Reasoning level, Low, Medium, and High
-•	Choose from a list of user defined models, e.g. gpt-5.2, … , gpt5.6
-•	Print whole Conversations WYSIWYG
-•	Stop the assistant from answering ahead of time
-•	File Manager for managing uploaded files via the attachments or vector store APIs
-•	Conversation generated files manager for retrieving files associated with a conversation
-•	All backend functions available when used as headless
-•	and more...
+- Renders streaming Html responses with appealing fonts, glyphs and graphics
+- Persists conversations and generated file attachments indefinitely until user removes or prunes conversations
+- Collapsible prompt history command bar
+- Collapsible conversation command bar
+- Search across conversations for search terms, loading if necessary the conversations containing them 
+- Search bars for prompt history and conversations
+- Create and manage Vector Stores, along with adding files to a Vector Store
+- Submit prompts referencing a Vector Store for file analysis
+- Upload files (ephemerally) for analysis
+- Use the remote prompt api for sending prompts to the control and receiving answers on a handler.
+- User defined pruning of conversation turns
+- Choose from 3 themes, Dark, Light and Color
+- Adjust font sizes within conversation windows
+- Include on demand File and Web OpenAI tools for real time web searching and Vector Store file processing respectively
+- Set Reasoning level, Low, Medium, and High
+- Choose from a list of user defined models, e.g. gpt-5.2, … , gpt5.6
+- Print whole Conversations WYSIWYG
+- Stop the assistant from answering ahead of time
+- File Manager for managing uploaded files via the attachments or vector store APIs
+- Conversation generated files manager for retrieving files associated with a conversation
+- All backend functions available when used as headless
+- and more...
 
 
 
@@ -57,6 +57,7 @@ Models Compatibility: GPT5.X
 
 - .NET 10
 - WinForms
+- Aspnet Core
 - Any .NET application capable of hosting the component
 
 ---
@@ -66,13 +67,13 @@ Models Compatibility: GPT5.X
 Install from NuGet
 
 ```powershell
-Install-Package PlatoChatWV
+Install-Package Plato.AI.Assistant
 ```
 
 or
 
 ```bash
-dotnet add package PlatoChatWV
+dotnet add package Plato.AI.Assistant
 ```
 
 ---
@@ -91,6 +92,10 @@ See Installation and Quick Start from Plato.AI.Assistant help site at https://ww
 The following runtime components are required.
 
 Plato.QueryEngine
+
+Plato.AIAssistant.Core
+
+Plato.AI.Assistant (for Winforms)
 
 Microsoft.Web.WebView2
 
