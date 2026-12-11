@@ -1,4 +1,4 @@
-# Plato AI Assistant for Windows Forms
+# Plato AI Assistant for Windows Forms and ASPNet Core
 
 ![.NET 10](https://img.shields.io/badge/.NET-10-blue)
 ![Windows](https://img.shields.io/badge/Windows-WinForms-blue)
