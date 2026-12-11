@@ -15,8 +15,7 @@
   
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
-    <PackageReference Include="Plato.AI.Assistant" Version="1.9.6" />
-    <PackageReference Include="Plato.AIAssistant.Core" Version="1.9.6" />
+    <PackageReference Include="Plato.AI.Assistant" Version="1.9.7" />
   </ItemGroup>
 
   <Target Name="RemoveWebView2WpfReference"
